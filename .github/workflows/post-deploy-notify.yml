@@ -64,7 +64,7 @@ permissions: {}
 
 jobs:
   update-jira:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # Jira's API is IP-allowlisted to the old self-hosted runner; GitHub-hosted
     # runner IPs get HTTP 404 on project lookups. Don't fail the deploy on it —
     # Slack notification (separate job) still runs. Revert once Jira calls route
@@ -439,7 +439,7 @@ jobs:
           fi
 
   notify-slack:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     needs: update-jira
     if: always()
